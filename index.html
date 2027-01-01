@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sania — Photobox Online LDR</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+(function () {
+    const footer = document.getElementById("siteFooter");
+    const igText = footer?.querySelector(".ig-letters");
+    if (!footer || !igText) return;
+
+    const raw = (igText.dataset.ig || igText.textContent || "").trim();
+    igText.textContent = "";
+
+    const chars = [...raw].map((ch, idx) => {
+        const span = document.createElement("span");
+        span.className = "ig-char";
+        span.textContent = ch === " " ? "\u00A0" : ch;
+        span.style.transitionDelay = `${240 + idx * 55}ms`; // mulai setelah badge muncul, lalu 55ms/huruf
+        igText.appendChild(span);
+        return span;
+    });
+
+    const reveal = () => footer.classList.add("is-visible");
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        reveal();
+                        observer.disconnect();
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+        observer.observe(footer);
+    } else {
+        reveal();
+    }
+
+    // Fallback kalau user langsung lompat ke paling bawah
+    window.addEventListener("scroll", () => {
+        const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 80;
+        if (nearBottom) reveal();
+    }, { passive: true });
+})();
+</script>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><span class="sa">Sa</span><span class="nia">nia</span></div>
+        <nav>
+            <a href="#fitur">Cara Kerja</a>
+            <a href="#template">Template</a>
+            <a href="#harga">Harga</a>
+        </nav>
+        <a href="#" class="btn-outline">Masuk</a>
+    </header>
+
+    <main class="hero">
+        <div class="hero-text">
+            <span class="badge">✨ Bikin Photostrip Tanpa Harus Ketemu</span>
+            <h1>Jarak Boleh Jauh,<br>Tetap Bisa <span>Photobox</span> Bareng.</h1>
+            <p>Unggah foto kalian masing-masing, pilih frame estetik, dan biarkan sistem kami menyatukan momen kalian dalam satu photostrip siap cetak atau simpan.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">Mulai Foto Sekarang</a>
+                <a href="#fitur" class="btn-secondary">Lihat Cara Kerja ↓</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="photostrip">
+                <div class="photo-slot">
+                    <span class="slot-tag">A</span>
+                    <span>Foto Kamu</span>
+                </div>
+                <div class="photo-slot">
+                    <span class="slot-tag">B</span>
+                    <span>Foto Dia</span>
+                </div>
+                <div class="photo-slot photo-slot--merge">
+                    <span class="slot-tag">LDR</span>
+                    <span>Satu Strip Berdua</span>
+                </div>
+                <div class="strip-footer">SANIA • 01.01.2027</div>
+            </div>
+        </div>
+    </main>
+
+    <section id="fitur" class="features">
+        <div class="feature-card">
+            <h3>1. Pilih Frame</h3>
+            <p>Tersedia berbagai pilihan warna dan stiker lucu yang bisa disesuaikan dengan selera kalian.</p>
+        </div>
+        <div class="feature-card">
+            <h3>2. Gabung Foto</h3>
+            <p>Cukup kirim link ke pasanganmu. Foto dari dua tempat berbeda langsung jadi satu strip.</p>
+        </div>
+        <div class="feature-card">
+            <h3>3. Unduh & Cetak</h3>
+            <p>Dapatkan file resolusi tinggi (HD) untuk disimpan di HP atau langsung cetak di percetakan terdekat.</p>
+        </div>
+    </section>
+    <section id="template" class="templates">
+        <div class="section-header">
+            <span class="badge">🎨 Pilihan Frame Estetik</span>
+            <h2>Pilih Gaya Photostrip Favorit Kalian</h2>
+            <p>Semua template otomatis menyesuaikan tata letak foto dari dua lokasi berbeda.</p>
+        </div>
+
+        <div class="template-grid">
+            <div class="template-card">
+                <div class="mini-strip strip-navy">
+                    <div class="mini-slot"></div>
+                    <div class="mini-slot"></div>
+                    <div class="mini-slot"></div>
+                    <span>SANIA</span>
+                </div>
+                <h3>Classic Navy</h3>
+                <p>Elegan & kalem, cocok untuk gaya simpel.</p>
+            </div>
+
+            <div class="template-card">
+                <div class="mini-strip strip-cream">
+                    <div class="mini-slot"></div>
+                    <div class="mini-slot"></div>
+                    <div class="mini-slot"></div>
+                    <span>SANIA</span>
+                </div>
+                <h3>Soft Cream</h3>
+                <p>Hangat & estetik ala studio photobox Korea.</p>
+            </div>
+
+            <div class="template-card">
+                <div class="mini-strip strip-film">
+                    <div class="mini-slot"></div>
+                    <div class="mini-slot"></div>
+                    <div class="mini-slot"></div>
+                    <span>FILM • 2027</span>
+                </div>
+                <h3>Midnight Film</h3>
+                <p>Nuansa analog gelap yang klasik dan <em>timeless</em>.</p>
+            </div>
+        </div>
+    </section>
+    <section id="harga" class="pricing">
+        <div class="section-header">
+            <span class="badge">💳 Paket Fleksibel</span>
+            <h2>Mulai Gratis atau Sekali Klik Berdua</h2>
+            <p>Harga masih bisa kamu sesuaikan—fokusnya bikin momen LDR gampang disimpan.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Trial</h3>
+                <div class="price">Gratis</div>
+                <p class="price-desc">Coba alur gabung foto & preview frame.</p>
+                <ul>
+                    <li>1x photostrip / hari</li>
+                    <li>Frame Classic Navy</li>
+                    <li>Watermark Sania</li>
+                </ul>
+                <a href="#" class="btn-outline">Coba Dulu</a>
+            </div>
+
+            <div class="price-card price-card--popular">
+                <span class="popular-tag">Paling Laku</span>
+                <h3>LDR Couple</h3>
+                <div class="price">Rp19.000</div>
+                <p class="price-desc">Pas buat sesi foto bareng dari dua kota.</p>
+                <ul>
+                    <li>Unlimited gabung foto 24 jam</li>
+                    <li>Semua frame estetik</li>
+                    <li>Tanpa watermark (HD)</li>
+                </ul>
+                <a href="#" class="btn-primary">Pilih Paket</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Print Ready</h3>
+                <div class="price">Rp35.000</div>
+                <p class="price-desc">Siap cetak rapi untuk album atau dinding kamar.</p>
+                <ul>
+                    <li>Layout 4R siap cetak</li>
+                    <li>Custom tanggal & catatan</li>
+                    <li>Simpan riwayat 30 hari</li>
+                </ul>
+                <a href="#" class="btn-outline">Pilih Paket</a>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+        <div class="footer-brand footer-reveal">
+            <div class="logo"><span class="sa">Sa</span><span class="nia">nia</span></div>
+            <p>Photobox online untuk pasangan LDR—satu strip, dua cerita.</p>
+        </div>
+
+        <div class="footer-links">
+            <a class="ig-badge" href="https://www.instagram.com/sen_sandydp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @sen_sandydp">
+                <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                </svg>
+                <span class="ig-letters" data-ig="@sen_sandydp">@sen_sandydp</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="footer-bottom footer-reveal">
+        <span>© 2027 Sania. Semua hak cipta dilindungi.</span>
+    </div>
+</footer>
+
+<script>
+(function () {
+    const animatedCards = Array.from(
+        document.querySelectorAll(".feature-card, .template-card, .price-card")
+    );
+
+    const syncCards = () => {
+        const atVeryTop = window.scrollY <= 40;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+
+        animatedCards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const inView = rect.top < vh * 0.92 && rect.bottom > 40;
+
+            if (atVeryTop) {
+                // Mentok paling atas: turun sedikit & memudar
+                card.classList.remove("show", "is-visible");
+                card.classList.add("top-fade");
+                return;
+            }
+
+            if (inView) {
+                card.classList.remove("top-fade");
+                card.classList.add("show", "is-visible");
+            } else {
+                card.classList.remove("show", "is-visible");
+                card.classList.add("top-fade");
+            }
+        });
+    };
+
+    window.addEventListener("scroll", syncCards, { passive: true });
+    window.addEventListener("resize", syncCards, { passive: true });
+    window.addEventListener("load", syncCards);
+    requestAnimationFrame(syncCards);
+
+    // Footer + efek ketik @sen_sandydp (tetap bisa berulang saat scroll)
+    const footer = document.getElementById("siteFooter");
+    if (footer) {
+        const igText = footer.querySelector(".ig-letters");
+        if (igText && !igText.dataset.splitDone) {
+            igText.dataset.splitDone = "1";
+            const raw = (igText.dataset.ig || igText.textContent || "@sen_sandydp").trim();
+            igText.textContent = "";
+
+            Array.from(raw).forEach((ch, idx) => {
+                const span = document.createElement("span");
+                span.className = "ig-char";
+                span.textContent = ch === " " ? "\u00A0" : ch;
+                span.style.transitionDelay = `${240 + idx * 55}ms`;
+                igText.appendChild(span);
+            });
+        }
+
+        if ("IntersectionObserver" in window) {
+            const footerObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            footer.classList.add("is-visible");
+                        } else {
+                            footer.classList.remove("is-visible");
+                        }
+                    });
+                },
+                { threshold: 0.08 }
+            );
+            footerObserver.observe(footer);
+        } else {
+            footer.classList.add("is-visible");
+        }
+    }
+})();
+</script>
+</body>
+</html>
